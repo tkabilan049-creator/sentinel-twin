@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel Cloud",
+  "description": "Autonomous AI Operations Control Plane with live API Gateway, Digital Twin topology, and Gemini 4 Flash diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

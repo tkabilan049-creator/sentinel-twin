@@ -1,0 +1,6 @@
+# SENTINEL TWIN Architecture
+
+- **Frontend (React + Vite + Tailwind)**: Control plane UI on port 3000 subscribing to real-time SSE (`/api/stream/events`) and WebSocket (`/api/ws/processes`) streams without manual refresh.
+- **Express Control Plane (`server.ts`)**: Serves Vite/SPA UI, manages DEMO/SIMULATED API Gateway chaos routes (`/gateway/*`, `/api/chaos/*`), exposes Gemini copilot routes (`/api/sentinel/*`), and proxies live monitoring APIs + WebSocket upgrades to FastAPI (`127.0.0.1:8001`).
+- **FastAPI Backend (`backend/main.py`)**: Authenticated agent ingestion (`/api/agent/register`, `/api/agent/heartbeat`, `/api/agent/events`, `/api/agent/processes`), SQLite persistence (`backend/database.py`), incident correlation (`backend/correlation.py`), Gemini 10-point AI analyzer (`backend/ai_analyzer.py`), Digital Twin pre-checks & allowlisted `controlled_test` recovery (`backend/twin_recovery.py`).
+- **Python Monitoring Agent (`agent/sentinel_agent.py`)**: Cross-platform Windows 10/11 & Linux host agent collecting metadata-only CPU, RAM, disk, network, process table/tree, watched file/config events, optional Windows Services (`--watch-service`), and optional read-only Windows Application Event Log (`--win-eventlog`) with SQLite retry queue.
